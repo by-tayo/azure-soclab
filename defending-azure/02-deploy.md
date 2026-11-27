@@ -118,18 +118,16 @@ Scenario: as a new Security Engineer associate on a SOC team, onboard Sentinel b
 
 4. Go back to the Add Microsoft Sentinel to a workspace page and refresh. The new workspace is listed with its location, resource group, and subscription.
 
-   ![New workspace listed and ready for Sentinel](images/02-workspace-listed.png)
-
 5. Select it and choose Add; accept the free trial message (Sentinel offers a 31-day free trial).
 6. Look over News & guides > Get started. Its first suggestion is to install a Content hub solution, which is the next room.
 
    ![Sentinel Get started page](images/02-get-started.png)
 
+   *Taken in a different lab session, so the workspace name differs.*
+
 7. Open General > Overview. Expect no data connectors or incidents yet, since the deployment is brand new.
 
    ![Sentinel Overview showing 0 incidents](images/02-overview-no-incidents.png)
-
-> **Portal change:** the Add Microsoft Sentinel page now shows a banner saying new Sentinel workspaces created by authorized users are automatically onboarded and redirected to the Microsoft Defender portal. That's why later labs sometimes prompt you toward Defender; refresh to stay in the Azure portal.
 
 ## Room questions for review
 
