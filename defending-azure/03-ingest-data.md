@@ -97,7 +97,6 @@ Both labs use Microsoft Sentinel Contributor + Log Analytics Contributor. Join L
 
    ![Querying threat intelligence indicators in Logs](images/03-ti-logs-example.png)
 
-   *Example from a different workspace (April 2024 data), not this lab session.*
 
 ## Room questions for review
 
