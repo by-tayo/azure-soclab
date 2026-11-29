@@ -44,6 +44,16 @@ Sentinel > Analytics has three tabs:
 
 Filter rules by rule type, data source, and MITRE tactics and techniques. Selecting a rule shows its description and data sources.
 
+![Analytics page: tabs and rule list (1), rule attributes (2), selected rule details (3)](images/04-analytics-page.png)
+
+1. **Tabs and rule list:** Active rules, Rule templates, Anomalies, with severity and name for each rule.
+2. **Attributes:** rule type, data sources, MITRE tactics and techniques, and source name.
+3. **Details pane:** the selected rule's severity, content source, rule type, description, data sources, and MITRE mapping.
+
+Rule types you can filter by:
+
+![Rule type filter](images/04-rule-type-filter.png)
+
 | Rule type | How it works |
 | --- | --- |
 | Scheduled | Most common. Runs on a schedule you set (every X minutes, hours, or days). Query logic is visible and editable, which is why the room focuses on it |
@@ -57,6 +67,8 @@ Filter rules by rule type, data source, and MITRE tactics and techniques. Select
 
 Path: Sentinel > Analytics > Rule templates > pick a template > Create rule. The wizard is how you customize a template. Most defaults can stay; tweak what fits your environment.
 
+![Selecting a template and clicking Create rule](images/04-create-rule-from-template.png)
+
 | Tab | What you set |
 | --- | --- |
 | General | Rule details and description; MITRE ATT&CK tactic and technique mapping |
@@ -66,10 +78,33 @@ Path: Sentinel > Analytics > Rule templates > pick a template > Create rule. The
 
 Rules create alerts, not incidents. Incident settings decides whether those alerts become incidents for Tier 1 to work.
 
+### Wizard tabs, example: User Assigned New Privileged Role
+
+**General:** name, description, severity, MITRE tactics and techniques, and status.
+
+![Wizard General tab](images/04-wizard-general.png)
+
+**Set rule logic:** the KQL rule query, plus Query scheduling (how often it runs and how far back it looks).
+
+![Wizard Set rule logic tab](images/04-wizard-rule-logic.png)
+
+**Incident settings:** turn on incident creation from this rule's alerts, and optionally group related alerts into one incident.
+
+![Wizard Incident settings tab](images/04-wizard-incident-settings.png)
+
+**Automated response:** add automation rules that run when the rule fires.
+
+![Wizard Automated response tab](images/04-wizard-automated-response.png)
+
 ### Automated response
 
 - Triggers: incident created or updated, alert created
+
+  ![Automation rule triggers](images/04-automation-triggers.png)
+
 - Actions: run a playbook, change status or severity, assign an owner, add tags, add a task
+
+  ![Automation rule actions](images/04-automation-actions.png)
 
 ## Lab: enable an analytics rule
 
@@ -79,20 +114,51 @@ Scenario: a data connector is connected; enable a rule to start detecting threat
 
 1. Open the Sentinel workspace (refresh if prompted toward Defender).
 2. Content management > Content hub > install Azure Activity.
-3. Configuration > Analytics > Rule templates. Search "rare subscription-level operations", select it, Create rule.
+3. Configuration > Analytics > Rule templates.
+
+   ![Rule templates tab](images/04-lab-rule-templates-tab.png)
+
+   Search "rare subscription-level operations", select it, and click Create rule.
+
+   ![Searching for the rare subscription-level operations template](images/04-lab-search-template.png)
+
 4. General: read the description and expand MITRE ATT&CK to see the tactic and technique mapping.
-   - Screen: tactic checklist with Persistence and Credential Access ticked.
-5. Set rule logic: read the query and note the SensitiveOperationList array. Editing those values is the easy way to customize the rule. Test with current data simulates results.
+
+   ![Rule General tab](images/04-lab-general.png)
+
+   ![MITRE tactics with Persistence and Credential Access selected](images/04-lab-mitre-tactics.png)
+
+5. Set rule logic: read the query and note the SensitiveOperationList array. Editing those values is the easy way to customize the rule.
+
+   ![Rule query with SensitiveOperationList](images/04-lab-rule-logic.png)
+
+   Test with current data simulates how the rule would have fired.
+
+   ![Results simulation](images/04-lab-results-simulation.png)
+
 6. Query scheduling: run every 1 hour, look back 7 days.
+
+   ![Query scheduling set to 1 hour and 7 days](images/04-lab-query-scheduling.png)
+
 7. Incident settings: keep defaults so alerts create incidents (alert grouping is available here).
-8. Skip Automated response for now (it may error). Review + create.
-9. Active rules > find the new rule > Edit > Automated response > Add new:
+
+   ![Incident creation enabled](images/04-lab-incident-settings.png)
+
+8. Skip Automated response for now (it may error). Review + create; validation passes.
+
+   ![Review + create, validation passed](images/04-lab-review-create.png)
+
+9. Active rules > find the new rule > Edit.
+
+   ![Active rule selected with Edit](images/04-lab-active-rule-edit.png)
+
+   Go to Automated response > Add new:
    - Name: Tag Rule
    - Trigger: When incident is created
    - Action: Add tags, tag "subscription"
    - Expiration: default. Apply, then Review + create.
 
-<!-- Screenshot: ![Rule logic with SensitiveOperationList](images/04-rule-logic.png) -->
+   ![Tag Rule automation rule](images/04-lab-tag-rule.png)
 
 ### Step 2: Review the rule
 
