@@ -1,55 +1,26 @@
-# Azure SOC Lab
+# TryHackMe: Defending Azure — Microsoft Sentinel
 
-Hands-on Microsoft Sentinel work in two parts:
+My study notes from the Microsoft Sentinel section of TryHackMe's [Defending Azure](https://tryhackme.com/path/outline/defendingazure) path, written in my own words. I worked through these rooms to reinforce what I first built hands-on in the [honeypot SIEM lab](../README.md).
 
-1. **[SIEM Simulation with Microsoft Azure + Honeypot](#part-1-siem-simulation-with-microsoft-azure--honeypot)**: a live lab where I exposed a Windows 10 honeypot and watched real attack traffic flow into Sentinel.
-2. **[Defending Azure: Microsoft Sentinel](#part-2-defending-azure-microsoft-sentinel)**: structured study through TryHackMe's Defending Azure path to deepen what I built in Part 1.
+## Rooms
 
----
+| # | Room | What it covers | Status |
+| --- | --- | --- | --- |
+| 1 | [Introduction](01-introduction.md) | SOC roles, SIEM vs SOAR, Sentinel's four pillars, Sentinel vs Defender for Cloud | Complete |
+| 2 | [Deploy](02-deploy.md) | Resources vs services, workspace architecture, onboarding Sentinel, roles, data retention | Complete |
+| 3 | [Ingest Data](03-ingest-data.md) | Data connectors, Content hub solutions, connecting MDTI threat intel | Complete |
+| 4 | [Detect](04-detect.md) | Analytics rules, rule types, the rule wizard, enabling a scheduled rule | Complete |
+| 5 | [Investigate](05-investigate.md) | Events vs alerts vs incidents, triage, investigation tools, escalation, closure | Complete |
 
-## Part 1: SIEM Simulation with Microsoft Azure + Honeypot
+## Skills practiced
 
-### ✍️ Objective
+- Onboarding Microsoft Sentinel to a Log Analytics workspace
+- Assigning Sentinel RBAC roles by SOC tier
+- Installing Content hub solutions and connecting data connectors
+- Creating and tuning scheduled analytics rules from templates, including MITRE ATT&CK mapping
+- Building automation rules (SOAR) that tag incidents
+- Triaging, investigating, and escalating incidents as a SOC Level 1 analyst
 
-In this lab, I created a SIEM Simulation using Microsoft Azure Services to view a live attack of incoming traffic targeting the honeypot (Windows 10 VM). The Windows 10 VM is open to any ports making it easy for attackers to enter the vulnerable machine.
+## Screenshots
 
-[![SOC Lab Resources](images/soc_lab_res.png)](images/soc_lab_res.png) Created a list of Resources for the SOC Lab involving a Resource group to store Azure services such as Windows 10 VM, Virtual network, Log Analytics workspace, and Microsoft Sentinel.
-
-[![Network Security Group](images/net_sec_group.png)](images/net_sec_group.png) After creating the list of resources, I then configured the Network security group to allow any ports in to see the amass of incoming traffic.
-
-[![Firewall Settings](images/firewall_settings.png)](images/firewall_settings.png) In the Windows 10 VM I created, (connection via RDP) I have configured the firewall settings to be set OFF.
-
-[![Data Connectors](images/data_connectors.png)](images/data_connectors.png) I went to the Microsoft Sentinel services page, created a workspace, installed two Data connectors (Security Events via Legacy Agent and Windows Security Events via AMA), and created a data collection rule for my virtual machine to forward logs to the Log Analytics workspace.
-
-> **Update:** Microsoft retired the legacy Log Analytics agent in August 2024. Windows Security Events via AMA, also used in this lab, is the current connector.
-
-[![KQL Logging](images/kql_logging.png)](images/kql_logging.png) Querying the Log Analytics workspace using KQL to view Security Events with certain filters to view logs within a time period.
-
-[![GeoIP Data](images/geoip_data.png)](images/geoip_data.png) Utilized GeoIP data to construct a Live Attack Map viewing live-traffic (24-hour period).
-
-[![Live Attack Map](images/live_attack_map.png)](images/live_attack_map.png) After I viewed the 24-hour period of the Live Attack Map, I waited till 48-hours to see more incoming traffic populating.
-
-### Source
-
-Josh Madakor, Youtuber in the cybersecurity/information technology field.
-
----
-
-## Part 2: Defending Azure: Microsoft Sentinel
-
-After building the honeypot lab, I worked through the Microsoft Sentinel section of TryHackMe's Defending Azure path to understand each piece in more depth. Full notes: **[defending-azure/](defending-azure/README.md)**.
-
-### How the rooms connect to Part 1
-
-| Room | Where it shows up in the honeypot lab |
-| --- | --- |
-| [Introduction](defending-azure/01-introduction.md) | Sentinel as SIEM + SOAR: the platform the whole lab runs on |
-| [Deploy](defending-azure/02-deploy.md) | Creating the Log Analytics workspace and enabling Sentinel on it |
-| [Ingest Data](defending-azure/03-ingest-data.md) | Installing data connectors and a data collection rule for the VM |
-| [Detect](defending-azure/04-detect.md) | Next step: analytics rules that turn honeypot traffic into alerts |
-| [Investigate](defending-azure/05-investigate.md) | Next step: triaging the incidents those rules create |
-
-### Next steps
-
-- Enable analytics rules against the honeypot's SecurityEvent data (e.g. failed RDP sign-ins)
-- Triage and classify the resulting incidents
+Lab screenshots live in [`images/`](images/). Each room file has commented-out image placeholders showing where they go.
