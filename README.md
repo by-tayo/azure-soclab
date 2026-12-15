@@ -16,7 +16,7 @@ My study notes from TryHackMe's [Defending Azure](https://tryhackme.com/path/out
 
 | # | Room | What it covers | Status |
 | --- | --- | --- | --- |
-| 1 | [Introduction](kql/01-introduction.md) | Sentinel integrations, what KQL is, the Logs query editor, a first example query | Complete |
+| 1 | [Introduction](defending-azure/kql/01-introduction.md) | Sentinel integrations, what KQL is, the Logs query editor, a first example query | Complete |
 | 2 | [Basic Queries](defending-azure/kql/02-basic-queries.md) | where, sort, search, let, time functions, summarize, render, SQL to KQL cheat sheet, timadmin lab | Complete |
 | 3 | [Advanced Queries](kql/03-advanced-queries.md) | | Not started |
 
