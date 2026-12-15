@@ -1,8 +1,8 @@
-# TryHackMe: Defending Azure — Microsoft Sentinel
+# TryHackMe: Defending Azure
 
-My study notes from the Microsoft Sentinel section of TryHackMe's [Defending Azure](https://tryhackme.com/path/outline/defendingazure) path, written in my own words. I worked through these rooms to reinforce what I first built hands-on in the [honeypot SIEM lab](../README.md).
+My study notes from TryHackMe's [Defending Azure](https://tryhackme.com/path/outline/defendingazure) path, written in my own words. I worked through these rooms to reinforce what I first built hands-on in the [honeypot SIEM lab](../README.md).
 
-## Rooms
+## Section 1: Microsoft Sentinel
 
 | # | Room | What it covers | Status |
 | --- | --- | --- | --- |
@@ -11,6 +11,14 @@ My study notes from the Microsoft Sentinel section of TryHackMe's [Defending Azu
 | 3 | [Ingest Data](03-ingest-data.md) | Data connectors, Content hub solutions, connecting MDTI threat intel | Complete |
 | 4 | [Detect](04-detect.md) | Analytics rules, rule types, the rule wizard, enabling a scheduled rule | Complete |
 | 5 | [Investigate](05-investigate.md) | Events vs alerts vs incidents, triage, investigation tools, escalation, closure | Complete |
+
+## Section 2: KQL
+
+| # | Room | What it covers | Status |
+| --- | --- | --- | --- |
+| 1 | [Introduction](kql/01-introduction.md) | Sentinel integrations, what KQL is, the Logs query editor, a first example query | Complete |
+| 2 | [Basic Queries](kql/02-basic-queries.md) | where, sort, search, let, time functions, summarize, render, SQL to KQL cheat sheet, timadmin lab | Complete |
+| 3 | [Advanced Queries](kql/03-advanced-queries.md) | | Not started |
 
 ## Skills practiced
 
@@ -23,4 +31,4 @@ My study notes from the Microsoft Sentinel section of TryHackMe's [Defending Azu
 
 ## Screenshots
 
-Lab screenshots live in [`images/`](images/). Each room file has commented-out image placeholders showing where they go.
+Sentinel screenshots live in [`images/`](images/), and KQL screenshots in [`kql/images/`](kql/images/).
