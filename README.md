@@ -3,7 +3,7 @@
 Hands-on Microsoft Sentinel work in two parts:
 
 1. **[SIEM Simulation with Microsoft Azure + Honeypot](#part-1-siem-simulation-with-microsoft-azure--honeypot)**: a live lab where I exposed a Windows 10 honeypot and watched real attack traffic flow into Sentinel.
-2. **[Defending Azure: Microsoft Sentinel and KQL](#part-2-defending-azure-microsoft-sentinel-and-kql)**: structured study through TryHackMe's Defending Azure path to deepen what I built in Part 1.
+2. **[Defending Azure](#part-2-defending-azure)**: structured study through TryHackMe's Defending Azure path to deepen what I built in Part 1.
 
 ---
 
@@ -42,7 +42,7 @@ Josh Madakor, Youtuber in the cybersecurity/information technology field.
 
 ---
 
-## Part 2: Defending Azure: Microsoft Sentinel and KQL
+## Part 2: Defending Azure
 
 After building the honeypot lab, I worked through TryHackMe's [Defending Azure](https://tryhackme.com/path/outline/defendingazure) path to understand each piece in more depth. The notes are written in my own words. Full index: **[defending-azure/](defending-azure/README.md)**.
 
@@ -62,7 +62,30 @@ After building the honeypot lab, I worked through TryHackMe's [Defending Azure](
 | --- | --- | --- | --- |
 | 1 | [Introduction](defending-azure/kql/01-introduction.md) | The query language behind the lab's log searches | Complete |
 | 2 | [Basic Queries](defending-azure/kql/02-basic-queries.md) | Filtering, counting, and charting SecurityEvent logs, like the honeypot's sign-in attempts | Complete |
-| 3 | Advanced Queries | | Not started |
+| 3 | [Advanced Queries](defending-azure/kql/03-advanced-queries.md) | Joining and reshaping tables, parsing EventData, and hunting unapproved software and missing patches | Complete |
+
+### Section 3: Microsoft XDR
+
+| # | Room | Where it shows up in the honeypot lab | Status |
+| --- | --- | --- | --- |
+| 1 | [Introduction](defending-azure/xdr/01-introduction.md) | Sentinel only saw the VM's logs; Defender XDR would tie those to identity, email, and cloud signals in one place | Complete |
+| 2 | [Defense Evasion](defending-azure/xdr/02-defense-evasion.md) | I turned the VM's firewall off on purpose; attackers make the same "impair defenses" move, and tamper protection is built to stop it | Complete |
+| 3 | Privilege Escalation | What an attacker would try after getting into the VM: going from a normal account to admin | Not started |
+| 4 | Lateral Movement | How an attacker could hop from the exposed VM to other machines on the same virtual network | Not started |
+| 5 | Execution | Running malicious scripts or programs on the VM once inside | Not started |
+| 6 | Credential Access | The failed RDP sign-ins flooding the honeypot are brute-force attempts, a credential access technique | Not started |
+
+### Section 4: Azure Security Challenges
+
+Red- and blue-team challenges: finding and exploiting attack paths in Azure, the attacker's side of the environment I defended in Part 1.
+
+| # | Room | Status |
+| --- | --- | --- |
+| 1 | MS Sentinel: Just Looking | Not started |
+| 2 | Azure: DevSecOps | Not started |
+| 3 | Azure: Eyes Wide Shut | Not started |
+| 4 | Azure: Hoppity Hop | Not started |
+| 5 | Azure: Tapper | Not started |
 
 ### Skills practiced
 
@@ -78,4 +101,4 @@ After building the honeypot lab, I worked through TryHackMe's [Defending Azure](
 
 - Enable analytics rules against the honeypot's SecurityEvent data (e.g. failed RDP sign-ins)
 - Triage and classify the resulting incidents
-- Finish the KQL Advanced Queries room
+- Work through the Microsoft XDR rooms and the Azure Security Challenges
