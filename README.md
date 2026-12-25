@@ -87,7 +87,7 @@ Red- and blue-team challenges: finding and exploiting attack paths in Azure, the
 | 4 | Azure: Hoppity Hop | Not started |
 | 5 | Azure: Tapper | Not started |
 
-### Skills practiced
+## Skills practiced
 
 - Onboarding Microsoft Sentinel to a Log Analytics workspace
 - Assigning Sentinel RBAC roles by SOC tier
@@ -95,10 +95,11 @@ Red- and blue-team challenges: finding and exploiting attack paths in Azure, the
 - Creating and tuning scheduled analytics rules from templates, including MITRE ATT&CK mapping
 - Building automation rules (SOAR) that tag incidents
 - Triaging, investigating, and escalating incidents as a SOC Level 1 analyst
-- Writing KQL queries to filter, summarize, and chart security logs
+- Writing KQL queries to filter, join, parse, summarize, and chart security logs
+- Investigating Defender XDR cases: reading process trees, mapping alerts to MITRE ATT&CK, and spotting tampering
+- Reviewing Unified RBAC roles, permission groups, and assignments for least privilege
 
-### Next steps
+## Screenshots
 
-- Enable analytics rules against the honeypot's SecurityEvent data (e.g. failed RDP sign-ins)
-- Triage and classify the resulting incidents
-- Work through the Microsoft XDR rooms and the Azure Security Challenges
+Sentinel screenshots live in [`images/`](images/). KQL and XDR screenshots sit next to their notes in [`kql/`](kql/) and [`xdr/`](xdr/).
+
