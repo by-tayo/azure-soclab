@@ -54,11 +54,11 @@ Sentinel > Logs opens the editor. It has three areas:
 | Top middle | The query editor, where you write and run KQL |
 | Bottom | The query results |
 
-![Logs editor layout: tables, query editor, results](images/kql-01-editor-layout.png)
+![Logs editor layout: tables, query editor, results](kql-01-editor-layout.png)
 
 The newer Logs view has the same idea with a cleaner layout: Run, Time range, and Limit across the top, and a mode switch (KQL mode).
 
-![New Logs editor in KQL mode](images/kql-01-new-editor.png)
+![New Logs editor in KQL mode](kql-01-new-editor.png)
 
 ### Example query
 
