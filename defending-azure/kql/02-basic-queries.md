@@ -17,6 +17,8 @@ SecurityEvent
 | where TimeGenerated > ago(3h)
 ```
 
+![Security events from the last 3 hours](kql-02-where-last-3h.png)
+
 **All security events for one computer.** With no time set in the query, it uses the editor's time range (last 24 hours by default):
 
 ```kql
@@ -24,12 +26,16 @@ SecurityEvent
 | where Computer == "DC11.na.contosohotels.com"
 ```
 
+![Security events for DC11](kql-02-where-computer-dc11.png)
+
 **All VM connections from one country:**
 
 ```kql
 VMConnection
 | where RemoteCountry == "Ireland"
 ```
+
+![VM connections from Ireland](kql-02-where-ireland.png)
 
 ## sort and order by: arrange rows
 
@@ -43,6 +49,8 @@ SecurityEvent
 | sort by Account asc
 ```
 
+![Failed logons sorted by account](kql-02-sort-4625.png)
+
 **Machines with possible malware in the last hour, sorted by computer Z to A.** The first `where` limits the time; the second drops rows that say "No threats detected":
 
 ```kql
@@ -52,6 +60,8 @@ ProtectionStatus
 | sort by Computer desc
 ```
 
+![Machines with possible malware, sorted by computer](kql-02-sort-protectionstatus.png)
+
 **One computer's connections to France, sorted by process name A to Z, using `order by`:**
 
 ```kql
@@ -60,6 +70,8 @@ VMConnection
 | where RemoteCountry == "France"
 | order by ProcessName asc
 ```
+
+![DC11 connections to France, ordered by process name](kql-02-orderby-france.png)
 
 For the room's questions, set a custom start time of January 30, 2025 in the time range.
 
@@ -73,11 +85,15 @@ For the room's questions, set a custom start time of January 30, 2025 in the tim
 search in (SecurityEvent, SecurityDetection, SecurityAlert) "error"
 ```
 
+![Search for "error" across three tables](kql-02-search-error.png)
+
 **"threat" across every table**, handy for a broad sweep for malicious activity:
 
 ```kql
 search "threat"
 ```
+
+![Search for "threat" across all tables](kql-02-search-threat.png)
 
 **One IP address in one table:**
 
@@ -86,7 +102,11 @@ AzureNetworkAnalyticsIPDetails_CL
 | search "13.89.179.10"
 ```
 
+![Events for 13.89.179.10 in the IP details table](kql-02-search-ip.png)
+
 Tables ending in `_CL` are custom logs: data imported from outside the built-in sources. The suffix keeps them apart from built-in tables with similar names.
+
+![Custom log tables (_CL) in the Tables pane](kql-02-custom-logs-tables.png)
 
 ## let: declare variables
 
@@ -111,6 +131,8 @@ Perf
 | order by CounterValue asc
 ```
 
+![Performance counters above the threshold](kql-02-let-threshold.png)
+
 **Several variables.** Security events from the last 14 days (7 days × 2), leaving out Event ID 4688:
 
 ```kql
@@ -120,6 +142,8 @@ SecurityEvent
 | where TimeGenerated > ago(timeOffset * 2) and EventID != discardEventID
 ```
 
+![Security events with multiple variables](kql-02-let-multiple.png)
+
 **A list of values.** `dynamic()` builds an array, and `in` keeps rows matching any value in it. Here: successful (4624) and failed (4625) logons, sorted by time:
 
 ```kql
@@ -128,6 +152,8 @@ SecurityEvent
 | where EventID in (eventIDs)
 | sort by TimeGenerated
 ```
+
+![Logons filtered with a dynamic list](kql-02-let-dynamic.png)
 
 ## Time functions
 
@@ -149,6 +175,8 @@ WindowsFirewall
 | where TimeGenerated >= startofday(ago(1d)) and TimeGenerated < startofday(now())
 ```
 
+![Firewall events from yesterday](kql-02-time-startofday.png)
+
 **A window inside the query.** Up to 100 operations with status "Warning" from the last 14 days:
 
 ```kql
@@ -158,6 +186,8 @@ Operation
 | take 100
 ```
 
+![Operation warnings limited to 100 rows](kql-02-time-take.png)
+
 **Hours of the day.** Failed logons (4625) outside 17:00 to 22:00. `hourofday()` pulls the hour from a timestamp, and `!between` excludes that range. With no time set, it covers the editor's default last 24 hours:
 
 ```kql
@@ -165,6 +195,8 @@ SecurityEvent
 | where EventID == 4625
 | where hourofday(TimeGenerated) !between (17 .. 22)
 ```
+
+![Failed logons outside 17:00 to 22:00](kql-02-time-hourofday.png)
 
 ## summarize: aggregate rows
 
@@ -177,12 +209,16 @@ SecurityEvent
 | summarize EventCount = count() by EventID
 ```
 
+![Event counts per Event ID](kql-02-summarize-eventid.png)
+
 **Events per activity type:**
 
 ```kql
 SecurityEvent
 | summarize count() by Activity
 ```
+
+![Event counts per activity](kql-02-summarize-activity.png)
 
 **Counts across several columns.** Event ID 4648 ("a login was attempted using explicit credentials") from the last 3 days, counted per Process, Computer, and AccountType:
 
@@ -192,6 +228,8 @@ SecurityEvent
 | where EventID == 4648
 | summarize count() by Process, Computer, AccountType
 ```
+
+![Event 4648 counts per process, computer, and account type](kql-02-summarize-columns.png)
 
 ## render: draw a chart
 
@@ -209,6 +247,8 @@ SecurityEvent
 | render piechart
 ```
 
+![Pie chart of events per computer](kql-02-render-piechart.png)
+
 **Average disk reads per hour as a bar chart.** `bin(TimeGenerated, 1h)` groups the timestamps into 1-hour buckets:
 
 ```kql
@@ -217,6 +257,8 @@ Perf
 | summarize AvgValue = avg(CounterValue) by bin(TimeGenerated, 1h)
 | render barchart
 ```
+
+![Average disk reads per hour as a bar chart](kql-02-render-barchart.png)
 
 ## SQL to KQL cheat sheet
 
@@ -243,10 +285,16 @@ KQL is built for fast exploration of log and time-series data in Azure Data Expl
 
 Scenario: an alert flagged unauthorized access attempts from the account `timadmin`. The team suspects it's compromised. Your job: find the account's activity, review its sign-ins, and recommend fixes. Roles: Log Analytics Contributor + Microsoft Sentinel Reader. Join Lab, Deploy Lab, sign in with MFA. Logs can take about 10 minutes to become queryable (check Resource groups > your group > Settings > Deployments).
 
+Screenshots in this lab are from the TryHackMe room environment.
+
 ### Step 1: Find the account's events
 
 1. Search **Log Analytics workspaces** in the portal and open the available workspace.
+
+   ![Azure portal home with Log Analytics workspaces](kql-02-lab-azure-home.png)
 2. Click **Logs**, close the pop-up, and switch to KQL mode if the option is there.
+
+   ![Logs page with the mode dropdown](kql-02-lab-kql-mode.png)
 3. Run:
 
    ```kql
@@ -258,6 +306,8 @@ Scenario: an alert flagged unauthorized access attempts from the account `timadm
 
 4. Scroll to the `Activity_s` column and look for anything suspicious on the account.
 
+   ![Results for the timadmin account](kql-02-lab-step1-results.png)
+
 ### Step 2: Review sign-in events
 
 1. Narrow to logons and logoffs:
@@ -268,7 +318,11 @@ Scenario: an alert flagged unauthorized access attempts from the account `timadm
    | where Activity_s contains "logged on" or Activity_s contains_cs "logged off"
    ```
 
+   ![Logon and logoff query in the editor](kql-02-lab-step2-query.png)
+
 2. Widen the Time range if needed, and expand any event for full details.
+
+   ![Logon and logoff results for timadmin](kql-02-lab-step2-results.png)
 3. Count logons and logoffs per machine to see which one may be compromised:
 
    ```kql
